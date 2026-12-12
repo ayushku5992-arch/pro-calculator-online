@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PRO Scientific Calculator</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;justify-content:center;align-items:center;padding:18px;background:linear-gradient(135deg,#090979,#020024);font-family:Arial,sans-serif;color:#fff}
+.calculator{width:min(100%,380px);padding:20px;background:#15152b;border-radius:20px;box-shadow:0 0 28px #00c8ff}
+h2{text-align:center;color:#00e5ff;font-size:22px}
+#display{width:100%;height:65px;margin-bottom:14px;padding:10px;border:0;border-radius:10px;background:#eee;color:#111;text-align:right;font-size:26px}
+.buttons{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+button{min-width:0;height:50px;border:0;border-radius:10px;background:#292945;color:white;font-size:17px;cursor:pointer}
+button:hover{filter:brightness(1.25)}
+.operator{background:#ff9500}.science{background:#0077b6}.clear{background:#e63946}.equal{background:#00a86b}
+#history{margin-top:14px;padding:10px;background:#292945;border-radius:10px;font-size:13px;max-height:120px;overflow:auto}
+#historyList p{margin:7px 0;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<main class="calculator">
+<h2>⚡ PRO CALCULATOR</h2>
+<input id="display" value="0" readonly aria-label="Calculator display">
+<div class="buttons">
+<button class="clear" onclick="clearDisplay()">AC</button><button onclick="del()">DEL</button><button onclick="add('(')">(</button><button onclick="add(')')">)</button>
+<button class="science" onclick="scientific('sin')">sin</button><button class="science" onclick="scientific('cos')">cos</button><button class="science" onclick="scientific('tan')">tan</button><button class="science" onclick="scientific('sqrt')">√</button>
+<button class="science" onclick="scientific('log')">log</button><button class="science" onclick="scientific('ln')">ln</button><button class="science" onclick="scientific('square')">x²</button><button class="science" onclick="add('π')">π</button>
+<button onclick="add('7')">7</button><button onclick="add('8')">8</button><button onclick="add('9')">9</button><button class="operator" onclick="add('/')">÷</button>
+<button onclick="add('4')">4</button><button onclick="add('5')">5</button><button onclick="add('6')">6</button><button class="operator" onclick="add('*')">×</button>
+<button onclick="add('1')">1</button><button onclick="add('2')">2</button><button onclick="add('3')">3</button><button class="operator" onclick="add('-')">−</button>
+<button onclick="add('0')">0</button><button onclick="add('.')">.</button><button class="equal" onclick="calculate()">=</button><button class="operator" onclick="add('+')">+</button>
+<button class="science" onclick="add('e')">e</button><button class="science" onclick="add('%')">%</button><button class="clear" style="grid-column:span 2" onclick="clearHistory()">Clear History</button>
+</div>
+<section id="history"><b>Calculation History</b><div id="historyList"></div></section>
+</main>
+<script>
+const display=document.getElementById('display');
+function add(v){if(display.value==='0'||display.value==='Error')display.value=v;else display.value+=v}
+function clearDisplay(){display.value='0'}
+function del(){display.value=display.value.slice(0,-1)||'0'}
+function format(n){return Number.isFinite(n)?String(Number(n.toFixed(10))):'Error'}
+function scientific(type){
+ const v=Number(display.value);let r;
+ if(type==='sin')r=Math.sin(v*Math.PI/180);
+ if(type==='cos')r=Math.cos(v*Math.PI/180);
+ if(type==='tan')r=Math.tan(v*Math.PI/180);
+ if(type==='sqrt')r=Math.sqrt(v);
+ if(type==='log')r=Math.log10(v);
+ if(type==='ln')r=Math.log(v);
+ if(type==='square')r=v*v;
+ display.value=format(r);
+}
+function calculate(){
+ try{
+  const raw=display.value;
+  const expr=raw.replaceAll('π','Math.PI').replaceAll('e','Math.E');
+  if(!/^[0-9+\-*/%.() MathPIE]+$/.test(expr))throw Error();
+  const result=Function('"use strict";return ('+expr+')')();
+  if(typeof result!=='number'||!Number.isFinite(result))throw Error();
+  document.getElementById('historyList').insertAdjacentHTML('beforeend','<p></p>');
+  document.getElementById('historyList').lastElementChild.textContent=raw+' = '+format(result);
+  display.value=format(result);
+ }catch{display.value='Error'}
+}
+function clearHistory(){document.getElementById('historyList').replaceChildren()}
+</script>
+</body>
+</html>
