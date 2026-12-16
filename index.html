@@ -1,79 +1,56 @@
-<!DOCTYPE html>
-<html lang="en">
- <!-- Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-GHH57TEB1X"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-GHH57TEB1X');
-</script>
-<head>
- <meta name="google-site-verification" content="j25TCLcZLgBUOHjBjVQgdTBfIwHaar6L3BBaFmK7zsQ" />
- 
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PRO Scientific Calculator</title>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PRO Calculator Suite</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:flex;justify-content:center;align-items:center;padding:18px;background:linear-gradient(135deg,#090979,#020024);font-family:Arial,sans-serif;color:#fff}
-.calculator{width:min(100%,380px);padding:20px;background:#15152b;border-radius:20px;box-shadow:0 0 28px #00c8ff}
-h2{text-align:center;color:#00e5ff;font-size:22px}
-#display{width:100%;height:65px;margin-bottom:14px;padding:10px;border:0;border-radius:10px;background:#eee;color:#111;text-align:right;font-size:26px}
-.buttons{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-button{min-width:0;height:50px;border:0;border-radius:10px;background:#292945;color:white;font-size:17px;cursor:pointer}
-button:hover{filter:brightness(1.25)}
-.operator{background:#ff9500}.science{background:#0077b6}.clear{background:#e63946}.equal{background:#00a86b}
-#history{margin-top:14px;padding:10px;background:#292945;border-radius:10px;font-size:13px;max-height:120px;overflow:auto}
-#historyList p{margin:7px 0;overflow-wrap:anywhere}
-</style>
-</head>
-<body>
-<main class="calculator">
-<h2>⚡ PRO CALCULATOR</h2>
-<input id="display" value="0" readonly aria-label="Calculator display">
-<div class="buttons">
-<button class="clear" onclick="clearDisplay()">AC</button><button onclick="del()">DEL</button><button onclick="add('(')">(</button><button onclick="add(')')">)</button>
-<button class="science" onclick="scientific('sin')">sin</button><button class="science" onclick="scientific('cos')">cos</button><button class="science" onclick="scientific('tan')">tan</button><button class="science" onclick="scientific('sqrt')">√</button>
-<button class="science" onclick="scientific('log')">log</button><button class="science" onclick="scientific('ln')">ln</button><button class="science" onclick="scientific('square')">x²</button><button class="science" onclick="add('π')">π</button>
-<button onclick="add('7')">7</button><button onclick="add('8')">8</button><button onclick="add('9')">9</button><button class="operator" onclick="add('/')">÷</button>
-<button onclick="add('4')">4</button><button onclick="add('5')">5</button><button onclick="add('6')">6</button><button class="operator" onclick="add('*')">×</button>
-<button onclick="add('1')">1</button><button onclick="add('2')">2</button><button onclick="add('3')">3</button><button class="operator" onclick="add('-')">−</button>
-<button onclick="add('0')">0</button><button onclick="add('.')">.</button><button class="equal" onclick="calculate()">=</button><button class="operator" onclick="add('+')">+</button>
-<button class="science" onclick="add('e')">e</button><button class="science" onclick="add('%')">%</button><button class="clear" style="grid-column:span 2" onclick="clearHistory()">Clear History</button>
-</div>
-<section id="history"><b>Calculation History</b><div id="historyList"></div></section>
+*{box-sizing:border-box}body{margin:0;padding:18px;background:linear-gradient(135deg,#090979,#020024);font-family:Arial;color:#f5f7ff}
+main{max-width:850px;margin:auto}.head{text-align:center;color:#22d3ee}.tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:18px 0}
+button{cursor:pointer;border:0;border-radius:9px;padding:11px;background:#29365e;color:white;font-size:16px}.tabs button.active{background:#22d3ee;color:#06202a}
+.panel{display:none;background:#151d3b;padding:18px;border-radius:16px}.panel.active{display:block}h2{color:#22d3ee}
+input,select{width:100%;padding:12px;margin:6px 0 12px;border-radius:8px;border:0;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.grid button{height:48px}.op{background:#f59e0b;color:#111}.sci{background:#087ca8}.eq{background:#10b981}.clear{background:#ef4444}
+.result{background:#29365e;border-radius:9px;padding:14px;margin-top:12px;line-height:1.7;overflow-wrap:anywhere}
+label{color:#c5d0ee}.fields{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(max-width:540px){.fields{grid-template-columns:1fr}body{padding:10px}.panel{padding:12px}}
+</style></head><body><main>
+<header class="head"><h1>⚡ PRO CALCULATOR SUITE</h1><p>Scientific • GST • Age • Percentage • Unit Converter</p></header>
+<nav class="tabs">
+<button class="active" data-id="scientific">Scientific</button><button data-id="gst">GST</button><button data-id="age">Age</button><button data-id="percent">Percentage</button><button data-id="units">Unit Converter</button>
+</nav>
+<section class="panel active" id="scientific"><h2>Scientific Calculator</h2><input id="display" value="0" readonly>
+<div class="grid">
+<button class="clear" onclick="clr()">AC</button><button onclick="del()">DEL</button><button onclick="add('(')">(</button><button onclick="add(')')">)</button>
+<button class="sci" onclick="sci('sin')">sin</button><button class="sci" onclick="sci('cos')">cos</button><button class="sci" onclick="sci('tan')">tan</button><button class="sci" onclick="sci('sqrt')">√</button>
+<button class="sci" onclick="sci('log')">log</button><button class="sci" onclick="sci('ln')">ln</button><button class="sci" onclick="sci('square')">x²</button><button class="sci" onclick="add('π')">π</button>
+<button onclick="add('7')">7</button><button onclick="add('8')">8</button><button onclick="add('9')">9</button><button class="op" onclick="add('/')">÷</button>
+<button onclick="add('4')">4</button><button onclick="add('5')">5</button><button onclick="add('6')">6</button><button class="op" onclick="add('*')">×</button>
+<button onclick="add('1')">1</button><button onclick="add('2')">2</button><button onclick="add('3')">3</button><button class="op" onclick="add('-')">−</button>
+<button onclick="add('0')">0</button><button onclick="add('.')">.</button><button class="eq" onclick="calc()">=</button><button class="op" onclick="add('+')">+</button>
+<button class="sci" onclick="add('e')">e</button><button class="sci" onclick="add('%')">%</button><button class="clear" style="grid-column:span 2" onclick="document.getElementById('history').innerHTML=''">Clear History</button>
+</div><div class="result"><b>History</b><div id="history"></div></div></section>
+<section class="panel" id="gst"><h2>GST Calculator</h2><div class="fields">
+<div><label>Amount (₹)</label><input id="ga" type="number" min="0" placeholder="1000"></div>
+<div><label>GST rate</label><select id="gr"><option>5</option><option>12</option><option selected>18</option><option>28</option></select></div>
+<div><label>Calculation</label><select id="gm"><option value="add">Add GST</option><option value="included">GST included in amount</option></select></div></div>
+<button onclick="gst()">Calculate GST</button><div class="result" id="gout">Enter an amount.</div></section>
+<section class="panel" id="age"><h2>Age Calculator</h2><label>Date of birth</label><input id="dob" type="date"><button onclick="age()">Calculate Age</button><div class="result" id="aout">Choose your date of birth.</div></section>
+<section class="panel" id="percent"><h2>Percentage Calculator</h2><div class="fields">
+<div><label>X percent</label><input id="px" type="number" placeholder="20"></div><div><label>Of number Y</label><input id="py" type="number" placeholder="500"></div>
+<div><label>Marks obtained</label><input id="pm" type="number" placeholder="420"></div><div><label>Total marks</label><input id="pt" type="number" placeholder="500"></div></div>
+<button onclick="percentage()">Calculate</button><div class="result" id="pout">Fill either pair of fields.</div></section>
+<section class="panel" id="units"><h2>Unit Converter</h2><div class="fields">
+<div><label>Category</label><select id="cat" onchange="setUnits()"><option value="length">Length</option><option value="weight">Weight</option><option value="temp">Temperature</option></select></div>
+<div><label>Value</label><input id="uv" type="number" value="1"></div><div><label>From</label><select id="uf"></select></div><div><label>To</label><select id="ut"></select></div></div>
+<button onclick="convert()">Convert</button><div class="result" id="uout">Choose units and enter a value.</div></section>
+<p style="text-align:center;color:#c5d0ee;font-size:13px">For everyday calculations. Verify important tax or financial calculations with a qualified adult or professional.</p>
 </main>
 <script>
-const display=document.getElementById('display');
-function add(v){if(display.value==='0'||display.value==='Error')display.value=v;else display.value+=v}
-function clearDisplay(){display.value='0'}
-function del(){display.value=display.value.slice(0,-1)||'0'}
-function format(n){return Number.isFinite(n)?String(Number(n.toFixed(10))):'Error'}
-function scientific(type){
- const v=Number(display.value);let r;
- if(type==='sin')r=Math.sin(v*Math.PI/180);
- if(type==='cos')r=Math.cos(v*Math.PI/180);
- if(type==='tan')r=Math.tan(v*Math.PI/180);
- if(type==='sqrt')r=Math.sqrt(v);
- if(type==='log')r=Math.log10(v);
- if(type==='ln')r=Math.log(v);
- if(type==='square')r=v*v;
- display.value=format(r);
-}
-function calculate(){
- try{
-  const raw=display.value;
-  const expr=raw.replaceAll('π','Math.PI').replaceAll('e','Math.E');
-  if(!/^[0-9+\-*/%.() MathPIE]+$/.test(expr))throw Error();
-  const result=Function('"use strict";return ('+expr+')')();
-  if(typeof result!=='number'||!Number.isFinite(result))throw Error();
-  document.getElementById('historyList').insertAdjacentHTML('beforeend','<p></p>');
-  document.getElementById('historyList').lastElementChild.textContent=raw+' = '+format(result);
-  display.value=format(result);
- }catch{display.value='Error'}
-}
-function clearHistory(){document.getElementById('historyList').replaceChildren()}
-</script>
-</body>
-</html>
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button,.panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.id).classList.add('active')});
+const d=document.getElementById('display');function add(x){d.value=(d.value==='0'||d.value==='Error')?x:d.value+x}function clr(){d.value='0'}function del(){d.value=d.value.slice(0,-1)||'0'}function f(n){return Number.isFinite(n)?String(Number(n.toFixed(8))):'Error'}
+function sci(t){let v=Number(d.value),r;if(t==='sin')r=Math.sin(v*Math.PI/180);if(t==='cos')r=Math.cos(v*Math.PI/180);if(t==='tan')r=Math.tan(v*Math.PI/180);if(t==='sqrt')r=Math.sqrt(v);if(t==='log')r=Math.log10(v);if(t==='ln')r=Math.log(v);if(t==='square')r=v*v;d.value=f(r)}
+function calc(){try{let raw=d.value,e=raw.replaceAll('π','Math.PI').replaceAll('e','Math.E');if(!/^[0-9+\-*/%.() MathPIE]+$/.test(e))throw 0;let r=Function('"use strict";return ('+e+')')();if(!Number.isFinite(r))throw 0;document.getElementById('history').innerHTML='<p>'+raw+' = '+f(r)+'</p>'+document.getElementById('history').innerHTML;d.value=f(r)}catch{d.value='Error'}}
+function gst(){let a=+ga.value,r=+gr.value;if(ga.value===''||a<0){gout.textContent='Enter a valid amount.';return}let base,tax,total;if(gm.value==='add'){base=a;tax=a*r/100;total=a+tax}else{total=a;base=a/(1+r/100);tax=total-base}gout.innerHTML='Taxable amount: ₹'+f(base)+'<br>GST ('+r+'%): ₹'+f(tax)+'<br><b>Total: ₹'+f(total)+'</b>'}
+function age(){if(!dob.value){aout.textContent='Choose date of birth.';return}let b=new Date(dob.value+'T00:00:00'),n=new Date();if(b>n){aout.textContent='Date cannot be in the future.';return}let y=n.getFullYear()-b.getFullYear(),m=n.getMonth()-b.getMonth(),day=n.getDate()-b.getDate();if(day<0){m--;day+=new Date(n.getFullYear(),n.getMonth(),0).getDate()}if(m<0){y--;m+=12}aout.textContent=`Age: ${y} years, ${m} months, ${day} days`}
+function percentage(){let out=[];if(px.value!==''&&py.value!=='')out.push(px.value+'% of '+py.value+' = '+f(+px.value*+py.value/100));if(pm.value!==''&&pt.value!==''&&+pt.value>0)out.push('Marks percentage = '+f(+pm.value/+pt.value*100)+'%');pout.textContent=out.join(' | ')||'Fill one complete pair. Total marks must be above zero.'}
+const data={length:{Meter:1,Kilometer:1000,Centimeter:.01,Millimeter:.001,Mile:1609.344,Foot:.3048,Inch:.0254},weight:{Kilogram:1,Gram:.001,Milligram:.000001,Pound:.45359237,Ounce:.0283495},temp:{Celsius:'C',Fahrenheit:'F',Kelvin:'K'}};
+function setUnits(){let names=Object.keys(data[cat.value]);uf.innerHTML=names.map(x=>`<option>${x}</option>`).join('');ut.innerHTML=names.map((x,i)=>`<option ${i===1?'selected':''}>${x}</option>`).join('')}function convert(){let v=+uv.value,c=cat.value,a=uf.value,b=ut.value,r;if(uv.value===''){uout.textContent='Enter a value.';return}if(c==='temp'){let z=a==='Celsius'?v:a==='Fahrenheit'?(v-32)*5/9:v-273.15;r=b==='Celsius'?z:b==='Fahrenheit'?z*9/5+32:z+273.15}else r=v*data[c][a]/data[c][b];uout.textContent=v+' '+a+' = '+f(r)+' '+b}setUnits();
+</script></body></html>
