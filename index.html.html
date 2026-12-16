@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PRO Calculator Suite</title>
+<style>
+:root{--bg:#0b1220;--panel:#131f33;--panel2:#1b2b45;--text:#edf4ff;--muted:#a9bad3;--accent:#39c6ff;--accent2:#7c5cff;--border:#2a3c58}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:linear-gradient(135deg,#08111f,#142747);color:var(--text);min-height:100vh}
+header{text-align:center;padding:30px 16px 20px}header h1{margin:0;font-size:clamp(28px,5vw,42px)}header p{color:var(--muted);margin:10px 0 0}
+.wrap{max-width:1100px;margin:auto;padding:0 16px 40px}.tabs{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin:10px 0 22px}
+button,.tab{border:0;border-radius:12px;padding:12px 16px;background:var(--panel2);color:var(--text);font-weight:700;cursor:pointer}
+.tab.active,button.primary{background:linear-gradient(90deg,var(--accent2),#168dca);color:white}
+.card{background:rgba(19,31,51,.96);border:1px solid var(--border);border-radius:18px;padding:22px;box-shadow:0 14px 35px #0004}
+.panel{display:none}.panel.active{display:block}.card h2{margin-top:0}.muted{color:var(--muted)}
+input,select{width:100%;padding:13px;border:1px solid var(--border);border-radius:10px;background:#0b1729;color:var(--text);font-size:16px;margin:7px 0 14px}
+label{display:block;color:var(--muted);font-size:14px}.result{background:#0b1729;border:1px solid var(--border);border-radius:12px;padding:15px;margin-top:14px;min-height:52px;font-size:18px;overflow-wrap:anywhere}
+.calc{max-width:420px;margin:auto}.display{font-size:28px;text-align:right;min-height:66px}.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.keys button{font-size:19px;padding:17px 8px}.keys .wide{grid-column:span 2}.keys .operator{background:#263e60}.keys .equal{background:linear-gradient(90deg,#168dca,#7c5cff)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+footer{text-align:center;color:var(--muted);padding:18px;font-size:13px}
+@media(max-width:600px){.grid2{grid-template-columns:1fr}.card{padding:16px}.tabs{gap:6px}.tab{padding:10px 11px;font-size:13px}}
+</style>
+</head>
+<body>
+<header><h1>⚡ PRO Calculator Suite</h1><p>Smart tools for everyday calculations — simple, fast and free.</p></header>
+<main class="wrap">
+
+<section class="card" style="margin-bottom:20px">
+<h2>🔐 PRO Calculator Account</h2>
+<p class="muted">Sign up or log in using your email. Firebase sends verification and password-reset emails.</p>
+<div id="authMessage" class="result" aria-live="polite">You are not signed in.</div>
+<div id="authForms" class="grid2" style="margin-top:14px">
+<div><h3>Create account</h3>
+<label>Email address</label><input id="signupEmail" type="email" autocomplete="email" placeholder="you@example.com">
+<label>Password (minimum 6 characters)</label><input id="signupPassword" type="password" autocomplete="new-password">
+<button class="primary" onclick="signUp()">Sign Up & Send Verification</button></div>
+<div><h3>Sign in</h3>
+<label>Email address</label><input id="loginEmail" type="email" autocomplete="email" placeholder="you@example.com">
+<label>Password</label><input id="loginPassword" type="password" autocomplete="current-password">
+<button class="primary" onclick="logIn()">Login</button>
+<button style="margin-top:8px" onclick="resetPassword()">Forgot Password?</button></div>
+</div>
+<div id="signedInPanel" style="display:none;margin-top:14px"><p id="signedInText"></p>
+<button onclick="sendVerification()">Resend verification email</button>
+<button onclick="logOut()">Logout</button></div>
+</section>
+
+<nav class="tabs">
+<button class="tab active" data-tab="basic">Calculator</button>
+<button class="tab" data-tab="scientific">Scientific</button>
+<button class="tab" data-tab="gst">GST</button>
+<button class="tab" data-tab="age">Age</button>
+<button class="tab" data-tab="percent">Percentage</button>
+<button class="tab" data-tab="converter">Unit Converter</button>
+</nav>
+<section id="basic" class="panel active card">
+<h2>🧮 Basic Calculator</h2><div class="calc">
+<input id="basicDisplay" class="display" value="0" readonly aria-label="Calculator display">
+<div class="keys">
+<button onclick="basicClear()">AC</button><button onclick="basicDel()">DEL</button><button onclick="basicAdd('%')">%</button><button class="operator" onclick="basicAdd('/')">÷</button>
+<button onclick="basicAdd('7')">7</button><button onclick="basicAdd('8')">8</button><button onclick="basicAdd('9')">9</button><button class="operator" onclick="basicAdd('*')">×</button>
+<button onclick="basicAdd('4')">4</button><button onclick="basicAdd('5')">5</button><button onclick="basicAdd('6')">6</button><button class="operator" onclick="basicAdd('-')">−</button>
+<button onclick="basicAdd('1')">1</button><button onclick="basicAdd('2')">2</button><button onclick="basicAdd('3')">3</button><button class="operator" onclick="basicAdd('+')">+</button>
+<button class="wide" onclick="basicAdd('0')">0</button><button onclick="basicAdd('.')">.</button><button class="equal" onclick="basicSolve()">=</button>
+</div></div></section>
+<section id="scientific" class="panel card">
+<h2>🔬 Scientific Calculator</h2><p class="muted">Enter a number and choose an operation.</p>
+<div class="grid2"><div><label>Number</label><input id="sciNum" type="number" placeholder="Enter number"></div><div><label>Operation</label><select id="sciOp"><option value="sqrt">Square root (√x)</option><option value="square">Square (x²)</option><option value="cube">Cube (x³)</option><option value="sin">Sine (degrees)</option><option value="cos">Cosine (degrees)</option><option value="tan">Tangent (degrees)</option><option value="log">Log base 10</option><option value="ln">Natural log</option><option value="abs">Absolute value</option></select></div></div>
+<button class="primary" onclick="scientificCalc()">Calculate</button><div class="result" id="sciResult">Your result will appear here.</div>
+</section>
+<section id="gst" class="panel card">
+<h2>🧾 GST Calculator</h2><div class="grid2"><div><label>Amount (₹)</label><input id="gstAmount" type="number" min="0" placeholder="Enter amount"></div><div><label>GST Rate</label><select id="gstRate"><option value="5">5%</option><option value="12">12%</option><option value="18" selected>18%</option><option value="28">28%</option></select></div></div>
+<div class="grid2"><button class="primary" onclick="gstCalc(true)">Add GST</button><button onclick="gstCalc(false)">Remove GST</button></div><div class="result" id="gstResult">GST details will appear here.</div>
+</section>
+<section id="age" class="panel card">
+<h2>🎂 Age Calculator</h2><label>Your date of birth</label><input id="dob" type="date"><button class="primary" onclick="ageCalc()">Calculate Age</button><div class="result" id="ageResult">Your age will appear here.</div>
+</section>
+<section id="percent" class="panel card">
+<h2>📊 Percentage Calculator</h2><div class="grid2"><div><label>Obtained / Part value</label><input id="part" type="number" placeholder="e.g. 450"></div><div><label>Total / Whole value</label><input id="whole" type="number" placeholder="e.g. 500"></div></div><button class="primary" onclick="percentCalc()">Calculate Percentage</button><div class="result" id="percentResult">Percentage will appear here.</div>
+</section>
+<section id="converter" class="panel card">
+<h2>📏 Unit Converter</h2><div class="grid2"><div><label>Category</label><select id="unitType" onchange="updateUnits()"><option value="length">Length</option><option value="weight">Weight</option><option value="temperature">Temperature</option></select></div><div><label>Value</label><input id="unitValue" type="number" placeholder="Enter value"></div><div><label>From</label><select id="unitFrom"></select></div><div><label>To</label><select id="unitTo"></select></div></div><button class="primary" onclick="convertUnit()">Convert</button><div class="result" id="unitResult">Converted value will appear here.</div>
+</section>
+</main>
+<footer>© <span id="year"></span> PRO Calculator Suite · Made for easy calculations</footer>
+<script>
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.tab).classList.add('active')}));
+let expr='';const disp=document.getElementById('basicDisplay');
+function basicAdd(v){if(disp.value==='Error')expr='';expr+=v;disp.value=expr||'0'}
+function basicClear(){expr='';disp.value='0'}
+function basicDel(){expr=expr.slice(0,-1);disp.value=expr||'0'}
+function basicSolve(){try{if(!/^[0-9+\-*/%.() ]+$/.test(expr))throw Error();let val=Function('"use strict";return ('+expr.replace(/%/g,'/100')+')')();if(!Number.isFinite(val))throw Error();expr=String(Number(val.toFixed(10)));disp.value=expr}catch(e){disp.value='Error';expr=''}}
+function show(id,msg){document.getElementById(id).textContent=msg}
+function scientificCalc(){let x=Number(document.getElementById('sciNum').value),op=document.getElementById('sciOp').value;if(document.getElementById('sciNum').value==='')return show('sciResult','Please enter a number.');let r;switch(op){case'sqrt':r=Math.sqrt(x);break;case'square':r=x*x;break;case'cube':r=x*x*x;break;case'sin':r=Math.sin(x*Math.PI/180);break;case'cos':r=Math.cos(x*Math.PI/180);break;case'tan':r=Math.tan(x*Math.PI/180);break;case'log':r=Math.log10(x);break;case'ln':r=Math.log(x);break;case'abs':r=Math.abs(x)}show('sciResult',Number.isFinite(r)?'Result: '+Number(r.toFixed(10)):'This operation is not defined for that number.')}
+function gstCalc(add){let a=Number(document.getElementById('gstAmount').value),rate=Number(document.getElementById('gstRate').value);if(a<0||!document.getElementById('gstAmount').value)return show('gstResult','Please enter a valid amount.');let base=add?a:a/(1+rate/100),tax=add?base*rate/100:a-base,total=add?a+tax:a;show('gstResult',`Base amount: ₹${base.toFixed(2)} | GST (${rate}%): ₹${tax.toFixed(2)} | ${add?'Total with GST':'Amount before GST'}: ₹${total.toFixed(2)}`)}
+function ageCalc(){let v=document.getElementById('dob').value;if(!v)return show('ageResult','Please select your date of birth.');let b=new Date(v+'T00:00:00'),t=new Date();if(b>t)return show('ageResult','Date of birth cannot be in the future.');let y=t.getFullYear()-b.getFullYear(),m=t.getMonth()-b.getMonth(),d=t.getDate()-b.getDate();if(d<0){m--;d+=new Date(t.getFullYear(),t.getMonth(),0).getDate()}if(m<0){y--;m+=12}show('ageResult',`Your age is ${y} years, ${m} months and ${d} days.`)}
+function percentCalc(){let p=Number(document.getElementById('part').value),w=Number(document.getElementById('whole').value);if(!document.getElementById('part').value||!document.getElementById('whole').value||w===0)return show('percentResult','Enter both values; total must not be zero.');show('percentResult',`${p} is ${(p/w*100).toFixed(2)}% of ${w}.`)}
+const units={length:{Meter:1,Kilometer:1000,Centimeter:.01,Millimeter:.001,Mile:1609.344,Foot:.3048,Inch:.0254},weight:{Kilogram:1,Gram:.001,Milligram:.000001,Pound:.45359237,Ounce:.028349523125},temperature:{Celsius:'C',Fahrenheit:'F',Kelvin:'K'}};
+function updateUnits(){let type=document.getElementById('unitType').value,opts=Object.keys(units[type]);['unitFrom','unitTo'].forEach((id,i)=>document.getElementById(id).innerHTML=opts.map((u,j)=>`<option ${j===(i?1:0)?'selected':''}>${u}</option>`).join(''))}
+function convertUnit(){let type=document.getElementById('unitType').value,v=Number(document.getElementById('unitValue').value),from=document.getElementById('unitFrom').value,to=document.getElementById('unitTo').value;if(!document.getElementById('unitValue').value)return show('unitResult','Please enter a value.');let r;if(type==='temperature'){let c=from==='Celsius'?v:from==='Fahrenheit'?(v-32)*5/9:v-273.15;r=to==='Celsius'?c:to==='Fahrenheit'?c*9/5+32:c+273.15}else r=v*units[type][from]/units[type][to];show('unitResult',`${v} ${from} = ${Number(r.toFixed(8))} ${to}`)}
+document.getElementById('year').textContent=new Date().getFullYear();updateUnits();
+</script>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+import { getAnalytics, isSupported } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-analytics.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendEmailVerification, sendPasswordResetEmail, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDwRmPpBuOLHW5GYaHxVQr0_CnYS1EPyWg",
+  authDomain: "pro-calculator-374a7.firebaseapp.com",
+  projectId: "pro-calculator-374a7",
+  storageBucket: "pro-calculator-374a7.firebasestorage.app",
+  messagingSenderId: "1001457411702",
+  appId: "1:1001457411702:web:b35154c8ee1eec343e2157",
+  measurementId: "G-NBMM9F6NYR"
+};
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+isSupported().then(ok => { if (ok) getAnalytics(app); }).catch(() => {});
+const msg = text => document.getElementById("authMessage").textContent = text;
+const val = id => document.getElementById(id).value.trim();
+const err = e => ({
+ "auth/email-already-in-use":"This email is already registered. Please log in.",
+ "auth/invalid-email":"Please enter a valid email address.",
+ "auth/weak-password":"Use a password with at least 6 characters.",
+ "auth/invalid-credential":"Email or password is incorrect.",
+ "auth/too-many-requests":"Too many attempts. Please try again later.",
+ "auth/network-request-failed":"Network error. Check your internet connection."
+}[e.code] || "Error: " + e.message);
+
+window.signUp = async () => {
+ const email=val("signupEmail"), password=document.getElementById("signupPassword").value;
+ if(!email||!password) return msg("Enter your email and password.");
+ try { const c=await createUserWithEmailAndPassword(auth,email,password); await sendEmailVerification(c.user); msg("Account created. Verification email sent to "+email+". Check inbox and spam."); }
+ catch(e){msg(err(e));}
+};
+window.logIn = async () => {
+ const email=val("loginEmail"), password=document.getElementById("loginPassword").value;
+ if(!email||!password) return msg("Enter your email and password.");
+ try { const c=await signInWithEmailAndPassword(auth,email,password); await c.user.reload(); msg(c.user.emailVerified?"Login successful. Your email is verified.":"Please verify your email. Use Resend verification email if needed."); }
+ catch(e){msg(err(e));}
+};
+window.resetPassword = async () => {
+ const email=val("loginEmail")||val("signupEmail");
+ if(!email) return msg("Enter your email address first.");
+ try { await sendPasswordResetEmail(auth,email); msg("Password reset email sent. Check inbox and spam."); }
+ catch(e){msg(err(e));}
+};
+window.sendVerification = async () => {
+ try { if(!auth.currentUser) return msg("Please sign in first."); await sendEmailVerification(auth.currentUser); msg("Verification email sent again."); }
+ catch(e){msg(err(e));}
+};
+window.logOut = async () => { try { await signOut(auth); msg("You have been logged out."); } catch(e){msg(err(e));} };
+onAuthStateChanged(auth, async user => {
+ const forms=document.getElementById("authForms"), panel=document.getElementById("signedInPanel");
+ if(user){ await user.reload(); forms.style.display="none"; panel.style.display="block";
+ document.getElementById("signedInText").textContent="Signed in as "+user.email+(user.emailVerified?" (verified)":" (not verified)");
+ msg(user.emailVerified?"Signed in with verified email.":"Email verification is still pending."); }
+ else { forms.style.display="grid"; panel.style.display="none"; }
+});
+</script>
+
+</body></html>
