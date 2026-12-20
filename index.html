@@ -98,7 +98,7 @@ function percentCalc(){let p=Number(document.getElementById('part').value),w=Num
 const units={length:{Meter:1,Kilometer:1000,Centimeter:.01,Millimeter:.001,Mile:1609.344,Foot:.3048,Inch:.0254},weight:{Kilogram:1,Gram:.001,Milligram:.000001,Pound:.45359237,Ounce:.028349523125},temperature:{Celsius:'C',Fahrenheit:'F',Kelvin:'K'}};
 function updateUnits(){let type=document.getElementById('unitType').value,opts=Object.keys(units[type]);['unitFrom','unitTo'].forEach((id,i)=>document.getElementById(id).innerHTML=opts.map((u,j)=>`<option ${j===(i?1:0)?'selected':''}>${u}</option>`).join(''))}
 function convertUnit(){let type=document.getElementById('unitType').value,v=Number(document.getElementById('unitValue').value),from=document.getElementById('unitFrom').value,to=document.getElementById('unitTo').value;if(!document.getElementById('unitValue').value)return show('unitResult','Please enter a value.');let r;if(type==='temperature'){let c=from==='Celsius'?v:from==='Fahrenheit'?(v-32)*5/9:v-273.15;r=to==='Celsius'?c:to==='Fahrenheit'?c*9/5+32:c+273.15}else r=v*units[type][from]/units[type][to];show('unitResult',`${v} ${from} = ${Number(r.toFixed(8))} ${to}`)}
-document.getElementById('year').textContent=new Date().getFullYear();updateUnits();
+updateUnits();
 </script>
 
 <script type="module">
@@ -161,7 +161,7 @@ onAuthStateChanged(auth, async user => {
 });
 </script>
 
-</script>
+
 
 <footer style="text-align:center; padding:20px; margin-top:30px; color:#a9bad3;">
     © <span id="year"></span> PRO Calculator Suite
@@ -172,5 +172,8 @@ onAuthStateChanged(auth, async user => {
         Contact Us
     </a>
 </footer>
+ <script>
+document.getElementById('year').textContent = new Date().getFullYear();
+</script> 
 </body>
 </html>
