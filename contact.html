@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Contact Us | PRO Calculator Suite</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #08111f, #142747);
+    color: #edf4ff;
+    min-height: 100vh;
+}
+
+header {
+    text-align: center;
+    padding: 25px 15px;
+}
+
+header a {
+    color: #39c6ff;
+    text-decoration: none;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.container {
+    max-width: 750px;
+    margin: 35px auto;
+    padding: 20px;
+}
+
+.card {
+    background: #131f33;
+    border: 1px solid #2a3c58;
+    border-radius: 18px;
+    padding: 30px;
+    text-align: center;
+    box-shadow: 0 14px 35px #0004;
+}
+
+h1 {
+    font-size: 36px;
+    color: #39c6ff;
+}
+
+p {
+    color: #a9bad3;
+    line-height: 1.7;
+}
+
+.contact-box {
+    background: #1b2b45;
+    padding: 22px;
+    border-radius: 14px;
+    margin-top: 25px;
+}
+
+.email-button {
+    display: inline-block;
+    background: linear-gradient(90deg, #7c5cff, #168dca);
+    color: white;
+    padding: 13px 24px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.email {
+    color: #39c6ff;
+    font-weight: bold;
+}
+
+.back {
+    display: inline-block;
+    margin-top: 25px;
+    color: #39c6ff;
+    text-decoration: none;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #a9bad3;
+    font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="index.html">⚡ PRO Calculator Suite</a>
+</header>
+
+<main class="container">
+    <section class="card">
+
+        <h1>Contact Us</h1>
+
+        <p>
+            Thank you for visiting PRO Calculator Suite!
+            We welcome your questions, suggestions and feedback.
+        </p>
+
+        <div class="contact-box">
+            <h2>📧 Email Support</h2>
+
+            <p>
+                For questions, feedback or reporting a problem,
+                please contact us through email.
+            </p>
+
+            <a class="email-button"
+               href="mailto:ayushku5992@gmail.com?subject=PRO%20Calculator%20Suite%20Feedback">
+               Send Us an Email
+            </a>
+
+            <p class="email">ayushku5992@gmail.com</p>
+        </div>
+
+        <p>
+            Please do not send passwords, OTPs or other sensitive
+            personal information.
+        </p>
+
+        <a class="back" href="index.html">
+            ← Back to Calculator
+        </a>
+
+    </section>
+</main>
+
+<footer>
+    © <span id="year"></span> PRO Calculator Suite
+</footer>
+
+<script>
+document.getElementById("year").textContent =
+new Date().getFullYear();
+</script>
+
+</body>
+</html>
