@@ -70,12 +70,27 @@ footer{text-align:center;color:var(--muted);padding:18px;font-size:13px}
 <button class="primary" onclick="scientificCalc()">Calculate</button><div class="result" id="sciResult">Your result will appear here.</div>
 </section>
 <section id="gst" class="panel card">
-<h2>🧾 GST Calculator</h2><div class="grid2"><div><label>Amount (₹)</label><input id="gstAmount" type="number" min="0" placeholder="Enter amount"></div><div><label>GST Rate</label><select id="gstRate"><option value="5">5%</option><option value="12">12%</option><option value="18" selected>18%</option><option value="28">28%</option></select></div></div>
-  <a href="gst-calculator.html" style="color:#39c6ff;">
+<h2>🧾 GST Calculator</h2>
+
+<div class="grid2">
+    <div>
+        <label>Amount (₹)</label>
+        <input id="gstAmount" type="number" min="0" placeholder="Enter amount">
+    </div>
+    <div>
+        <label>GST Rate</label>
+        <select id="gstRate">
+            <option value="5">5%</option>
+            <option value="12">12%</option>
+            <option value="18" selected>18%</option>
+            <option value="28">28%</option>
+        </select>
+    </div>
+</div>
+
+<a href="gst-calculator.html" style="color:#39c6ff;">
     Open Full GST Calculator →
 </a>
-<div class="grid2"><button class="primary" onclick="gstCalc(true)">Add GST</button><button onclick="gstCalc(false)">Remove GST</button></div><div class="result" id="gstResult">GST details will appear here.</div>
-</section>
 <section id="age" class="panel card">
 <h2>🎂 Age Calculator</h2><label>Your date of birth</label><input id="dob" type="date"><button class="primary" onclick="ageCalc()">Calculate Age</button><div class="result" id="ageResult">Your age will appear here.</div>
 </section>
