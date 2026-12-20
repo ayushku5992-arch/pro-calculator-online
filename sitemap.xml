@@ -1,15 +1,20 @@
-\<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
-\<urlset xmlns="[http://www.sitemaps.org/schemas/sitemap/0.9](http://www.sitemaps.org/schemas/sitemap/0.9)">
+    <url>
+        <loc>https://ayushku5992-arch.github.io/pro-calculator-online/</loc>
+    </url>
 
-\<url>
-\<loc>[https://ayushku5992-arch.github.io/pro-calculator-online/](https://ayushku5992-arch.github.io/pro-calculator-online/)\</loc>
-\</url>
+    <url>
+        <loc>https://ayushku5992-arch.github.io/pro-calculator-online/about.html</loc>
+    </url>
 
-\<url> \<loc>[https://ayushku5992-arch.github.io/pro-calculator-online/about.html](https://ayushku5992-arch.github.io/pro-calculator-online/about.html)\</loc> \</url>
+    <url>
+        <loc>https://ayushku5992-arch.github.io/pro-calculator-online/contact.html</loc>
+    </url>
 
-\<url> \<loc>[https://ayushku5992-arch.github.io/pro-calculator-online/contact.html](https://ayushku5992-arch.github.io/pro-calculator-online/contact.html)\</loc> \</url>
+    <url>
+        <loc>https://ayushku5992-arch.github.io/pro-calculator-online/privacy.html</loc>
+    </url>
 
-\<url> \<loc>[https://ayushku5992-arch.github.io/pro-calculator-online/privacy.html](https://ayushku5992-arch.github.io/pro-calculator-online/privacy.html)\</loc> \</url>
-
-\</urlset>
+</urlset>
